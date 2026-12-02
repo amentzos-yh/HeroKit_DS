@@ -1,7 +1,7 @@
 # HeroKit — Components
 
-> **Version:** 1.8
-> **Last updated:** 26 November 2026
+> **Version:** 1.10
+> **Last updated:** 2 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `✨ Updated Components`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** colours and text styles use their Figma names (`Shades/80`, `Body/14 Semibold`). Hex values are given for reference.
 > Layouts (Header, Footer, Modals, Loaders, Nav bars) are documented in `HeroKit_Layouts.md`.
@@ -923,7 +923,7 @@ Label only, no icon. Not used on its own.
 
 ## 11. Card _ Selection
 
-Selectable card with a radio control, a label and an optional content slot.
+Selectable card that works like a radio button: one card per group is always selected. The whole card is the tap target. Shown as **Selection card** in the Minibook.
 
 ---
 
@@ -931,45 +931,88 @@ Selectable card with a radio control, a label and an optional content slot.
 
 | Property | Type | Values / Default |
 |----------|------|------------------|
-| `State` | Variant | `Default` · `Hover` · `Pressed` · `Selected` |
+| `State` | Variant | `Default` · `Hover` · `Pressed` · `Selected` · `Disabled` · `Focused Unselected` · `Focused Selected` |
 | `Text Label` | Text | `Text Label` |
-| `Slot Visible` | Boolean | `true` |
-| `Slot` | Slot | Extra content |
+| `Slot Visible` | Boolean | `true` — shows / hides the content slot |
+| `Content` | Boolean | `true` — turn off for reveal on select (see 11.5) |
+| `Slot` | Slot | Card content: text, a Button Link, etc. |
 
-Total variants: **4**
+Total variants: **7**
 
 ---
 
-### 11.2 Specs
+### 11.2 Anatomy & Specs
+
+```
+Card _ Selection
+├── Header                Text Label + Radio button, gap 12px, top-aligned
+└── Content (wrapper)     unselected variants only · visibility = Content
+    └── Slot              visibility = Slot Visible
+```
 
 | Spec | Value |
 |------|-------|
-| Size | 312 × 120px (doc size) |
+| Width | Fills its container (312px doc size) |
 | Padding / gap | 24px / 24px |
 | Corner radius | 8px |
-| Label | `Body/16`, `Shades/80` (`Body/16 Semibold` when Selected) |
-| Radio control | 24px, gap 12px from the label |
+| Border | 1px, inside |
+| Title | `Body/16`, `Shades/80` (`Body/16 Semibold` when Selected). Max 3 lines, then "…" |
+| Content text | `Body/16`, `Shades/80`. No line limit |
+| Radio | `Radio button` instance, `Label` off, 24px |
+| Gap between cards | `Sizes/05` (12px) |
 
 ---
 
 ### 11.3 States
 
-| State | Border | Radio |
-|-------|--------|-------|
-| `Default` | 1px `Shades/40` | White, 1px `Shades/50` |
-| `Hover` | 1px `Blue/60` | White, 1px `Shades/50` |
-| `Pressed` | 1px `Blue/70` | White, 1px `Shades/50` |
-| `Selected` | 1px `Blue/40` | `Blue/50 (Logo)` fill, white dot |
+| State | Border | Title | Radio |
+|-------|--------|-------|-------|
+| `Default` | 1px `Shades/40` | `Shades/80` | `Radio button` `Default` |
+| `Hover` | 1px `Blue/40` | `Shades/80` | `Default` |
+| `Pressed` | 1px `Blue/70` | `Shades/80` | `Default` |
+| `Selected` | 1px `Blue/40` | `Shades/80`, Semibold | `Selected` |
+| `Disabled` | 1px `Shades/40` | `Shades/50` (content too) | `Disabled` |
+| `Focused Unselected` | 1px `Shades/40` + focus ring | `Shades/80` | `Default` |
+| `Focused Selected` | 1px `Blue/40` + focus ring | `Shades/80`, Semibold | `Selected` |
 
-> There is no Focus or Disabled state.
+Focus ring: `Focus Ring` layer, 2px `Blue/50 (Logo)`, 1px outside the card, radius 11px.
 
 ---
 
-### 11.4 Figma
+### 11.4 Behaviour
+
+1. **Radio group** — one card is always preselected. Selecting another card clears it. There is no Error state.
+2. **Selected** isn't interactive: no Hover or Pressed.
+3. **Keyboard** — with one card preselected, Tab lands on the selected card (`Focused Selected`). Arrow keys move the selection.
+4. **Disabled** — can't be selected. When the first card is disabled, the next one is preselected.
+5. **Hover vs Selected** — both use a `Blue/40` border. On hover, only the radio and the Semibold title tell them apart.
+
+---
+
+### 11.5 Reveal on select
+
+1. Turn `Content` off: `Default`, `Hover`, `Pressed`, `Disabled` and `Focused Unselected` hide their content. `Selected` and `Focused Selected` always show it, so switching an instance to `Selected` opens it.
+2. Figma booleans can't be inverted, so the property reads "show content", not "reveal on select".
+3. Motion (220ms in the Minibook) isn't specified yet.
+
+---
+
+### 11.6 Dev handoff
+
+- Build each card as a `<label>` (header: title + `<input type="radio">`) and wrap the cards in `role="radiogroup"` with an accessible name.
+- Stretch the label over the whole card (`.sc-head::after { position: absolute; inset: 0; }`) so a click anywhere selects it.
+- Keep the content **outside** the `<label>`. Give links and buttons in it `position: relative; z-index: 1` so they work on their own and don't select the card.
+- Reveal: animate `grid-template-rows: 0fr → 1fr` and hide closed content with `visibility: hidden`, so it's skipped by keyboard and screen readers.
+- Title clamp: `-webkit-line-clamp: 3`.
+
+---
+
+### 11.7 Figma
 
 | Resource | Node |
 |----------|------|
 | Component set | `Card _ Selection` — node `7694:40432` |
+| Doc frame (variants, example, notes) | node `7694:40502` |
 
 ---
 
@@ -1038,7 +1081,7 @@ Corner radius on control box: **2px**
 
 ## 13. Chip _ Choice
 
-Pill-shaped choice chip, e.g. for picking a service category.
+Pill-shaped chip for picking several options, e.g. service categories in a filter. Multiple choice only: for one choice out of several, use Button Group. Shown as **Choice Chip** in the Minibook.
 
 ---
 
@@ -1046,42 +1089,83 @@ Pill-shaped choice chip, e.g. for picking a service category.
 
 | Property | Type | Values / Default |
 |----------|------|------------------|
-| `State` | Variant | `Default` · `Hover` · `Pressed` · `Selected` |
+| `Size` | Variant | `Small` · `Medium` |
+| `Icon` | Variant | `None` · `Left` · `Right` |
+| `Selected` | Variant | `False` · `True` |
+| `State` | Variant | `Default` · `Hover` · `Focus` · `Pressed` · `Disabled` |
 | `Text label` | Text | `Text label` |
+| `Icon Swap` | Instance swap | `Icon/Star Empty` |
+| `Check` | Boolean | `true` — shows the check on Selected |
 
-Total variants: **4**
-
----
-
-### 13.2 States
-
-| State | Background | Border | Label |
-|-------|-----------|--------|-------|
-| `Default` | `Shades/0 (White)` | 1px `Blue/30` | `Shades/80` |
-| `Hover` | `Blue/10` | — | `Blue/60` |
-| `Pressed` | `Blue/30` | — | `Blue/70` |
-| `Selected` | `Blue/20` | — | `Shades/80` |
+Total variants: **60** (2 sizes × 3 icon positions × 2 selected × 5 states)
 
 ---
 
-### 13.3 Specs
+### 13.2 Anatomy & Specs
 
-| Spec | Value |
-|------|-------|
-| Height | 29px |
-| Padding (V / H) | 4px / 12px |
-| Corner radius | Full (999px) |
-| Text style | `Body/14` |
+```
+Chip _ Choice
+├── Icon / Check    Icon=Left, or the check on Selected (Icon=None or Left)
+├── Label
+└── Icon / Check    Icon=Right, or the check on Selected (Icon=Right)
+```
 
-> ⚠️ Chip _ Choice and Button Group look alike; they are kept as separate components and still need to be visually differentiated. No Focus or Disabled state yet.
+| Spec | Small | Medium |
+|------|-------|--------|
+| Height | 29px (hugs) | 34px (fixed) |
+| Padding (V / H) | `Sizes/02` (4px) / `Sizes/05` (12px) | 0 / `Sizes/06` (16px) |
+| Icon and check | 16px | 20px |
+| Gap (icon ↔ label) | `Sizes/02` (4px) | `Sizes/02` (4px) |
+| Text style | `Body/14` | `Body/14` |
+| Corner radius | `Sizes/Full` | `Sizes/Full` |
+
+- **Icon** — left or right, never both. Icons are the 24px originals scaled proportionally.
+- **Check** — `Icon/Check Big`. On Selected it replaces the icon on the same side; with `Icon=None` it sits on the left. `Check` off hides it, so a selected chip shows no icon.
+- **Border** — 1px, inside. Unselected `Default` only.
 
 ---
 
-### 13.4 Figma
+### 13.3 States
+
+| State | Unselected | Selected |
+|-------|------------|----------|
+| `Default` | `Shades/0 (White)` · 1px `Blue/30` · label `Shades/80` · icon `Blue/50 (Logo)` | `Blue/20` · label `Shades/80` · check `Blue/60` |
+| `Hover` | White + `Blue/50 (Logo) 5%` · label `Shades/80` · icon `Blue/60` | `Blue/20` + `Blue/50 (Logo) 10%` · label `Shades/80` · check `Blue/60` |
+| `Focus` | As Hover + focus ring | As Selected `Default` + focus ring |
+| `Pressed` | White + `Blue/50 (Logo) 10%` · label and icon `Blue/70` | `Blue/20` + `Blue/50 (Logo) 10%` · label and check `Blue/70` |
+| `Disabled` | `Shades/10` · label `Shades/60` · icon `Shades/50` | `Shades/10` · label `Shades/60` · check `Shades/50` |
+
+No state uses a blue fill with white text.
+
+---
+
+### 13.4 Usage
+
+1. Multiple choice only: each chip turns on and off on its own. For one choice out of several, use Button Group.
+2. The whole chip is clickable. A selected chip stays clickable (a click clears it), so it has Hover and Pressed. This differs from Selected in single-select groups (see Shared conventions).
+3. Disabled keeps the check, so people can still see which chips are selected.
+4. With `Icon=None`, a chip gets wider when it's selected (the check is added). Turn `Check` off to keep the width the same.
+5. In a group, chips are `Sizes/05` (12px) apart and wrap to a new line.
+6. Labels stay on one line.
+7. Icons are bigger and closer to the label than in Button Group (16px / 20px with a 4px gap, vs 16px with an 8px gap). This is on purpose.
+
+---
+
+### 13.5 Dev handoff
+
+- Build each chip as a `<label>` with an `<input type="checkbox">` inside. Wrap the chips in `role="group"` with an accessible name.
+- Selected = `:checked`. Disabled = `disabled` on the input.
+- Hover / Pressed tints over the base colour: `color-mix(in srgb, #006BFF 5% | 10%, <base>)`, where the base is White (unselected) or `Blue/20` (selected).
+- Group row: `display: flex; flex-wrap: wrap; gap: 12px`.
+
+---
+
+### 13.6 Figma
 
 | Resource | Node |
 |----------|------|
 | Component set | `Chip _ Choice` — node `7694:40481` |
+| Doc frame (variants, notes, example) | node `7694:40549` |
 
 ---
 
