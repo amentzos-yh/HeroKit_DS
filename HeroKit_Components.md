@@ -1,7 +1,7 @@
 # HeroKit — Components
 
-> **Version:** 1.10
-> **Last updated:** 2 December 2026
+> **Version:** 1.11
+> **Last updated:** 3 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `✨ Updated Components`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** colours and text styles use their Figma names (`Shades/80`, `Body/14 Semibold`). Hex values are given for reference.
 > Layouts (Header, Footer, Modals, Loaders, Nav bars) are documented in `HeroKit_Layouts.md`.
@@ -1081,7 +1081,7 @@ Corner radius on control box: **2px**
 
 ## 13. Chip _ Choice
 
-Pill-shaped chip for picking several options, e.g. service categories in a filter. Multiple choice only: for one choice out of several, use Button Group. Shown as **Choice Chip** in the Minibook.
+Pill-shaped chip for picking several options, e.g. service categories in a filter. Multiple choice only: for one choice out of several, use Button Group. Shown as **Chip Choice** in the Minibook.
 
 ---
 
