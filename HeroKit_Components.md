@@ -1,7 +1,7 @@
 # HeroKit — Components
 
-> **Version:** 1.11
-> **Last updated:** 3 December 2026
+> **Version:** 1.12
+> **Last updated:** 7 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `✨ Updated Components`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** colours and text styles use their Figma names (`Shades/80`, `Body/14 Semibold`). Hex values are given for reference.
 > Layouts (Header, Footer, Modals, Loaders, Nav bars) are documented in `HeroKit_Layouts.md`.
@@ -1861,11 +1861,11 @@ A form control that allows users to select a single option from a set of mutuall
 
 | Property | Type | Values / Default |
 |----------|------|------------------|
-| `State` | Variant | `Default` · `Hover` · `Pressed` · `Focused Unselected` · `Selected` · `Focused Selected` · `Error` · `Disabled` |
+| `State` | Variant | `Default` · `Hover` · `Pressed` · `Focused Unselected` · `Selected` · `Focused Selected` · `Disabled` |
 | `Text` | Text | Label |
 | `Label` | Boolean | Shows / hides the label |
 
-Total variants: **8**
+Total variants: **7**
 
 ---
 
@@ -1879,10 +1879,9 @@ Total variants: **8**
 | `Focused Unselected` | White + `Blue/50 (Logo)` @5% | `Blue/60` | `Blue/60` | + focus ring |
 | `Selected` | `Blue/50 (Logo)` | `Blue/50 (Logo)` | `Blue/60` | White |
 | `Focused Selected` | `Blue/50 (Logo)` | `Blue/50 (Logo)` | `Blue/60` | White + focus ring |
-| `Error` | White | `#E65651` (`Coral/50`, not bound) | `#E65651` | — |
 | `Disabled` | White | `#B2BBC7` (`Shades/40`, not bound) | `#939CA8` (no token) | — |
 
-> ⚠️ Error and Disabled use unbound hex values.
+> ⚠️ Disabled uses unbound hex values. `#939CA8` has no token; the nearest is `Shades/50` (`#929CAB`).
 
 ---
 
@@ -1898,7 +1897,31 @@ Total variants: **8**
 
 ---
 
-### 25.4 Figma
+### 25.4 Behaviour
+
+1. **One option is always preselected.** A group never starts empty, so there is no Error state (removed 7 Dec 2026).
+2. **Selected** isn't interactive: no Hover or Pressed.
+3. **Disabled** — can't be selected. When the first option is disabled, the next one is preselected.
+4. **Keyboard** — Tab lands on the selected option (`Focused Selected`). Arrow keys move the selection.
+
+---
+
+### 25.5 Which option to preselect
+
+1. **Never preselect a paid option, an add-on or a consent.** Use a Checkbox, or add an explicit "No" option.
+2. **Preselect the most common or neutral answer**, not the one the business prefers.
+3. **No neutral default?** Add an explicit option (e.g. "Not sure") and preselect it. Never leave the group empty.
+
+---
+
+### 25.6 Dev handoff
+
+- Wrap the options in `<fieldset>` + `<legend>` (or `role="radiogroup"` with an accessible name).
+- Render one `<input type="radio">` with `checked` on first load. No `required` / `aria-invalid` handling is needed.
+
+---
+
+### 25.7 Figma
 
 | Resource | Node |
 |----------|------|
