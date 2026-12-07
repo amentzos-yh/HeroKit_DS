@@ -1146,7 +1146,7 @@ Chips are small Toggle Buttons: same colours and states (see 30.3). Labels are a
 2. The whole chip is clickable. A selected chip stays clickable (a click clears it), so it has Hover and Pressed. This differs from Selected in single-select groups (see Shared conventions).
 3. Disabled keeps the check, so people can still see which chips are selected.
 4. With `Icon=None`, a chip gets wider when it's selected (the check is added). Turn `Check` off to keep the width the same.
-5. In a group, chips are `Sizes/05` (12px) apart and wrap to a new line.
+5. In a group, chips are `Sizes/04` (8px) apart, also between rows, and wrap to a new line.
 6. Labels stay on one line.
 7. Icons are bigger and closer to the label than in Button Group (16px / 20px with a 4px gap, vs 16px with an 8px gap). This is on purpose.
 8. Use chips for short labels in a wrapping row (filters, extras). For full-width answers in a question flow, use Toggle Button.
@@ -1158,7 +1158,7 @@ Chips are small Toggle Buttons: same colours and states (see 30.3). Labels are a
 - Build each chip as a `<label>` with an `<input type="checkbox">` inside. Wrap the chips in `role="group"` with an accessible name.
 - Selected = `:checked`. Disabled = `disabled` on the input.
 - Hover / Pressed tints over the base colour: `color-mix(in srgb, #006BFF 5% | 10%, <base>)`, where the base is White (unselected) or `Blue/10` (selected).
-- Group row: `display: flex; flex-wrap: wrap; gap: 12px`.
+- Group row: `display: flex; flex-wrap: wrap; gap: 8px`.
 
 ---
 
