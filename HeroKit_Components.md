@@ -1,6 +1,6 @@
 # HeroKit — Components
 
-> **Version:** 1.12
+> **Version:** 1.13
 > **Last updated:** 7 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `✨ Updated Components`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** colours and text styles use their Figma names (`Shades/80`, `Body/14 Semibold`). Hex values are given for reference.
@@ -50,7 +50,8 @@
 |------|-------|
 | Focus ring | Child rectangle, 2px `Blue/50 (Logo)` stroke, 1px outside the shape, radius matches the shape. Not a drop shadow. |
 | Hover / Pressed tint | `Blue/50 (Logo) 5%` / `Blue/50 (Logo) 10%` over a white layer (`Shades/0 (White)`). Exception: Button Secondary / Tertiary use the tint with no white layer. |
-| Selected in single-select groups | Not clickable: no Hover / Pressed. Focus is kept for keyboard users. |
+| Selected in single-select groups | Not clickable: no Hover / Pressed. Focus is kept for keyboard users. Exception: Quick Action Button (see 24.4). |
+| Answer buttons | Quick Action Button, Toggle Button and Chip _ Choice share one set of colours and states (see 24.3). |
 | Disabled in single-select groups | Every option looks the same, selected or not. |
 | Semibold text | `Shades/95 (Black)` |
 
@@ -1121,7 +1122,7 @@ Chip _ Choice
 
 - **Icon** — left or right, never both. Icons are the 24px originals scaled proportionally.
 - **Check** — `Icon/Check Big`. On Selected it replaces the icon on the same side; with `Icon=None` it sits on the left. `Check` off hides it, so a selected chip shows no icon.
-- **Border** — 1px, inside. Unselected `Default` only.
+- **Border** — 1px `Shades/40`, inside, in every state except Disabled. `Shades/50` on Selected Hover and Pressed.
 
 ---
 
@@ -1129,13 +1130,13 @@ Chip _ Choice
 
 | State | Unselected | Selected |
 |-------|------------|----------|
-| `Default` | `Shades/0 (White)` · 1px `Blue/30` · label `Shades/80` · icon `Blue/50 (Logo)` | `Blue/20` · label `Shades/80` · check `Blue/60` |
-| `Hover` | White + `Blue/50 (Logo) 5%` · label `Shades/80` · icon `Blue/60` | `Blue/20` + `Blue/50 (Logo) 10%` · label `Shades/80` · check `Blue/60` |
+| `Default` | `Shades/0 (White)` · 1px `Shades/40` · label `Shades/80` · icon `Blue/50 (Logo)` | `Blue/10` · 1px `Shades/40` · label `Shades/80` · check `Blue/60` |
+| `Hover` | White + `Blue/50 (Logo) 5%` · 1px `Shades/40` · label `Shades/80` · icon `Blue/60` | `Blue/10` + `Blue/50 (Logo) 5%` · 1px `Shades/50` · label `Shades/80` · check `Blue/60` |
 | `Focus` | As Hover + focus ring | As Selected `Default` + focus ring |
-| `Pressed` | White + `Blue/50 (Logo) 10%` · label and icon `Blue/70` | `Blue/20` + `Blue/50 (Logo) 10%` · label and check `Blue/70` |
+| `Pressed` | White + `Blue/50 (Logo) 10%` · 1px `Shades/40` · label `Shades/80` · icon `Blue/70` | `Blue/10` + `Blue/50 (Logo) 10%` · 1px `Shades/50` · label `Shades/80` · check `Blue/70` |
 | `Disabled` | `Shades/10` · label `Shades/60` · icon `Shades/50` | `Shades/10` · label `Shades/60` · check `Shades/50` |
 
-No state uses a blue fill with white text.
+Chips are small Toggle Buttons: same colours and states (see 30.3). Labels are always `Shades/80`. No state uses a blue fill with white text.
 
 ---
 
@@ -1148,6 +1149,7 @@ No state uses a blue fill with white text.
 5. In a group, chips are `Sizes/05` (12px) apart and wrap to a new line.
 6. Labels stay on one line.
 7. Icons are bigger and closer to the label than in Button Group (16px / 20px with a 4px gap, vs 16px with an 8px gap). This is on purpose.
+8. Use chips for short labels in a wrapping row (filters, extras). For full-width answers in a question flow, use Toggle Button.
 
 ---
 
@@ -1155,7 +1157,7 @@ No state uses a blue fill with white text.
 
 - Build each chip as a `<label>` with an `<input type="checkbox">` inside. Wrap the chips in `role="group"` with an accessible name.
 - Selected = `:checked`. Disabled = `disabled` on the input.
-- Hover / Pressed tints over the base colour: `color-mix(in srgb, #006BFF 5% | 10%, <base>)`, where the base is White (unselected) or `Blue/20` (selected).
+- Hover / Pressed tints over the base colour: `color-mix(in srgb, #006BFF 5% | 10%, <base>)`, where the base is White (unselected) or `Blue/10` (selected).
 - Group row: `display: flex; flex-wrap: wrap; gap: 12px`.
 
 ---
@@ -1806,7 +1808,7 @@ Decorative purple curve under headers.
 
 ## 24. Quick Action Button
 
-Full-width answer button used in quick-action question flows, with an optional image (avatars) and a chevron.
+Full-width answer button for single-answer questions. A tap moves to the next step straight away. Optional image (avatar) on the left, chevron on the right.
 
 ---
 
@@ -1814,40 +1816,74 @@ Full-width answer button used in quick-action question flows, with an optional i
 
 | Property | Type | Values / Default |
 |----------|------|------------------|
-| `State` | Variant | `Default` · `Hover` · `Pressed` · `Selected` · `Disabled` |
 | `Image` | Variant | `Off` · `On` |
-| `Text` | Text | `Text` |
+| `Selected` | Variant | `False` · `True` |
+| `State` | Variant | `Default` · `Hover` · `Focus` · `Pressed` · `Disabled` |
+| `Text label` | Text | `Text` |
 
-Total variants: **10**
-
----
-
-### 24.2 States
-
-| State | Background | Border | Text / chevron |
-|-------|-----------|--------|----------------|
-| `Default` | `Shades/0 (White)` | 1px `Shades/40` | `Shades/80` / `Blue/50 (Logo)` |
-| `Hover` | White + `Blue/50 (Logo)` @5% | 1px `Blue/60` | `Blue/60` |
-| `Pressed` | White + `Blue/50 (Logo)` @10% | 1px `Blue/70` | `Blue/70` |
-| `Selected` | `Blue/20` | 1px `Blue/40` | `Blue/60` |
-| `Disabled` | `Shades/10` | — | `Shades/60` |
-
-Height 40px (one line) · padding 8 / 12 / 8 / 24px · radius 48px · `Body/16`.
+Total variants: **18** (`Selected=True` has no `Disabled`). Before Dec 2026, Selected was a `State` value.
 
 ---
 
-### 24.3 Usage
+### 24.2 Specs
 
-1. Text runs up to three lines, then truncates.
-2. With an image: one line only, then truncation.
+| Spec | Value |
+|------|-------|
+| Height | 40px (one line), grows with the text |
+| Padding (T / R / B / L) | 8 / 12 / 8 / 24px · `Image=On`: 4 / 12 / 4 / 4px |
+| Gap | 8px |
+| Corner radius | 48px |
+| Text style | `Body/16` |
+| Image | Avatar, 32px |
+| Chevron | `Icon/Chevron Right`, 24px |
 
 ---
 
-### 24.4 Figma
+### 24.3 States
+
+Shared with Toggle Button and Chip _ Choice.
+
+| State | Background | Border | Label | Chevron |
+|-------|-----------|--------|-------|---------|
+| `Default` | `Shades/0 (White)` | 1px `Shades/40` | `Shades/80` | `Blue/50 (Logo)` |
+| `Hover` | White + `Blue/50 (Logo) 5%` | 1px `Shades/40` | `Shades/80` | `Blue/60` |
+| `Focus` | As Hover + focus ring | 1px `Shades/40` | `Shades/80` | `Blue/60` |
+| `Pressed` | White + `Blue/50 (Logo) 10%` | 1px `Shades/40` | `Shades/80` | `Blue/70` |
+| `Disabled` | `Shades/10` | — | `Shades/60` | `Shades/60` |
+| Selected `Default` | `Blue/10` | 1px `Shades/40` | `Shades/80` | `Blue/60` |
+| Selected `Hover` | `Blue/10` + `Blue/50 (Logo) 5%` | 1px `Shades/50` | `Shades/80` | `Blue/60` |
+| Selected `Focus` | `Blue/10` + focus ring | 1px `Shades/40` | `Shades/80` | `Blue/60` |
+| Selected `Pressed` | `Blue/10` + `Blue/50 (Logo) 10%` | 1px `Shades/50` | `Shades/80` | `Blue/70` |
+
+Labels are always `Shades/80`. All tints are the `Blue/50 (Logo) 5%` / `10%` variables.
+
+---
+
+### 24.4 Behaviour
+
+1. One answer. A tap moves to the next step straight away; there is no confirmation CTA.
+2. When people go back, or leave and come back, the answer they picked shows as Selected.
+3. Selected stays tappable: it has Hover, Focus and Pressed, and a tap moves on again. This is an exception to the rule that Selected in single-select groups is not clickable.
+4. Text runs up to 3 lines, then ends with "…", with or without an image.
+5. Disabled can't be tapped.
+
+---
+
+### 24.5 Dev handoff
+
+- Render each answer as a `<button>`. On click: save the answer, then go to the next step. No Continue button.
+- When people come back, mark the saved answer with `aria-pressed="true"` and the Selected style.
+- Text clamp: `-webkit-line-clamp: 3`, also with an image.
+- Hover / Pressed tints: `color-mix(in srgb, #006BFF 5% | 10%, <base>)`, where the base is White or `Blue/10` (selected).
+
+---
+
+### 24.6 Figma
 
 | Resource | Node |
 |----------|------|
 | Component set | `Quick Action Button` — node `3553:32950` |
+| Doc frame (variants, notes, behaviour, example) | node `7016:10063` |
 
 ---
 
@@ -2194,7 +2230,7 @@ Total variants: **40**
 
 ## 30. Toggle Button
 
-Full-width selectable button used in question flows; selected answers show a check.
+Full-width answer button for questions with several answers. Each one turns on and off on its own; selected answers show a check. Works like a big Chip _ Choice.
 
 ---
 
@@ -2203,44 +2239,70 @@ Full-width selectable button used in question flows; selected answers show a che
 | Property | Type | Values / Default |
 |----------|------|------------------|
 | `Selected` | Variant | `False` · `True` |
-| `State` | Variant | `Default` · `Hover` · `Pressed` · `Inactive` |
-| `Text` | Text | `Toggle button` |
+| `State` | Variant | `Default` · `Hover` · `Focus` · `Pressed` · `Disabled` (was `Inactive`) |
+| `Text label` | Text | `Toggle button` |
 
-Total variants: **8**
-
----
-
-### 30.2 States
-
-| Selected | State | Background | Border | Text | Check icon |
-|----------|-------|-----------|--------|------|------------|
-| False | `Default` | `Shades/0 (White)` | 1px `Shades/40` | `Shades/80` | — |
-| False | `Hover` | White + `#006BFF` @5% | 1px `Blue/60` | `Blue/60` | — |
-| False | `Pressed` | White + `#006BFF` @10% | 1px `Blue/70` | `Blue/70` | — |
-| False | `Inactive` | `Shades/10` | — | `Shades/60` | — |
-| True | `Default` | `Blue/20` | — | `Blue/60` | `Blue/60` |
-| True | `Hover` | `Blue/30` | — | `Blue/60` | `Blue/60` |
-| True | `Pressed` | `Blue/40` | — | `Blue/60` | `Shades/0 (White)` |
-| True | `Inactive` | `Shades/10` | — | `Shades/60` | — |
-
-Height 40px · padding 8 / 24px · radius 48px · `Body/16`.
-
-> ⚠️ Unselected Hover / Pressed use an unbound `#006BFF` tint instead of the `Blue/50 (Logo) 5%` / `10%` variables.
+Total variants: **10**
 
 ---
 
-### 30.3 Usage
+### 30.2 Specs
 
-1. When users go a step back to an answered quick action, or leave and come back, the answer they clicked shows as selected.
-2. Text runs up to three lines, then truncates.
+| Spec | Value |
+|------|-------|
+| Height | 40px (one line), grows with the text |
+| Padding (T / R / B / L) | 8 / 24 / 8 / 24px · Selected: 8 / 12 / 8 / 24px |
+| Gap (label ↔ check) | 8px |
+| Corner radius | 48px |
+| Text style | `Body/16` |
+| Check | `Icon/Check Big`, 20px, at the end |
 
 ---
 
-### 30.4 Figma
+### 30.3 States
+
+Same colours as Quick Action Button (24.3) and Chip _ Choice (13.3).
+
+| State | Background | Border | Label | Check |
+|-------|-----------|--------|-------|-------|
+| `Default` | `Shades/0 (White)` | 1px `Shades/40` | `Shades/80` | — |
+| `Hover` | White + `Blue/50 (Logo) 5%` | 1px `Shades/40` | `Shades/80` | — |
+| `Focus` | As Hover + focus ring | 1px `Shades/40` | `Shades/80` | — |
+| `Pressed` | White + `Blue/50 (Logo) 10%` | 1px `Shades/40` | `Shades/80` | — |
+| `Disabled` | `Shades/10` | — | `Shades/60` | — |
+| Selected `Default` | `Blue/10` | 1px `Shades/40` | `Shades/80` | `Blue/60` |
+| Selected `Hover` | `Blue/10` + `Blue/50 (Logo) 5%` | 1px `Shades/50` | `Shades/80` | `Blue/60` |
+| Selected `Focus` | `Blue/10` + focus ring | 1px `Shades/40` | `Shades/80` | `Blue/60` |
+| Selected `Pressed` | `Blue/10` + `Blue/50 (Logo) 10%` | 1px `Shades/50` | `Shades/80` | `Blue/70` |
+| Selected `Disabled` | `Shades/10` | — | `Shades/60` | `Shades/50` |
+
+---
+
+### 30.4 Behaviour
+
+1. Several answers: each Toggle Button turns on and off on its own. A tap on a Selected button clears it, so Selected has Hover, Focus and Pressed.
+2. Selected shows a 20px check at the end of the button.
+3. When people go back, or leave and come back, their answers show as Selected.
+4. Text runs up to 3 lines, then ends with "…".
+5. Disabled keeps the check, so people can still see what was selected.
+6. Use Toggle Button for full-width answers in question flows, and Chip _ Choice for short labels in a wrapping row.
+
+---
+
+### 30.5 Dev handoff
+
+- Build each answer as a `<label>` with an `<input type="checkbox">` inside, like Chip _ Choice. Wrap the answers in `role="group"` with an accessible name.
+- Selected = `:checked`. Disabled = `disabled` on the input.
+- Text clamp: `-webkit-line-clamp: 3`.
+
+---
+
+### 30.6 Figma
 
 | Resource | Node |
 |----------|------|
 | Component set | `Toggle Button` — node `3703:41933` |
+| Doc frame (variants, notes, behaviour, example) | node `7016:10097` |
 
 ---
 
