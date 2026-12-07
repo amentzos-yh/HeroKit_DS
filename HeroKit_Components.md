@@ -1796,7 +1796,7 @@ Outer corners are the left side of the active part and the right side of the tra
 |------|-------|------|
 | Active | `Blue/50 (Logo)` | `Blue/50 (Logo)` |
 | Track | `Shades/20` | `Shades/0 (White)` |
-| Use on | White | `Shades/30` |
+| Use on | Light backgrounds | Dark backgrounds |
 
 `[Legacy]` (white track, `Blue/40` bar, no gap) is kept for existing layouts only.
 
@@ -1815,9 +1815,8 @@ Outer corners are the left side of the active part and the right side of the tra
 
 | Resource | Node |
 |----------|------|
-| Component set (sizes and modes) | `[test] Progress Bar` — node `8569:3356` |
-| Doc frame | node `8567:29994` |
-| Live component (6px only, until the test set replaces it) | `Progress Bar` — node `7978:41705` |
+| Component set | `Progress Bar` — node `7978:41705` |
+| Doc frame (variants, labels) | node `8068:33442` |
 
 ---
 
