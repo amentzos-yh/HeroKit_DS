@@ -1926,6 +1926,7 @@ Total variants: **7**
 | Resource | Node |
 |----------|------|
 | Component set | `Radio button` — node `3073:32039` |
+| Doc frame (variants, notes, example) | node `6769:34111` |
 
 ---
 
