@@ -1,6 +1,6 @@
 # HeroKit — Components
 
-> **Version:** 1.13
+> **Version:** 1.14
 > **Last updated:** 7 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `✨ Updated Components`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** colours and text styles use their Figma names (`Shades/80`, `Body/14 Semibold`). Hex values are given for reference.
@@ -1762,32 +1762,62 @@ The variant property is called `Variation`.
 
 ## 22. Progress Bar
 
-Thin bar showing progress through a flow (e.g. the CCF modal). One component for mobile and desktop, one colour (Material-style).
+Bar showing progress through a flow (e.g. the CCF modal). One component for mobile and desktop, one colour (Material-style).
 
 ---
 
 ### 22.1 Properties
 
-| Property | Type | Values |
-|----------|------|--------|
-| `Progress` | Variant | `25%` · `50%` · `75%` · `[Legacy]` |
+| Property | Type | Values / Default |
+|----------|------|------------------|
+| `Progress` | Variant | `20%` · `50%` · `80%` · `[Legacy]` |
+| `Size` | Variant | `XS` · `S` · `M` |
+| `Mode` | Variant | `Light` · `Dark` |
 
-| Spec | Value |
-|------|-------|
-| Height | 6px |
-| Track | `Shades/20` |
-| Active | `Blue/50 (Logo)` |
-| Corner radius | Full |
-
-`[Legacy]` (white track, `Blue/40` bar) is kept for existing layouts only.
+Total variants: **19** (3 steps × 3 sizes × 2 modes, plus `[Legacy]` at `XS` / `Light` only). Until 7 Dec 2026 the steps were named `25%` and `75%`, but were drawn at 20% and 80%.
 
 ---
 
-### 22.2 Figma
+### 22.2 Sizes
+
+| Spec | XS | S | M |
+|------|----|---|---|
+| Height | 6px | 16px | 24px |
+| Corners | Full | Outer `Size/04` (8px) · inner `Size/01` (2px) | Outer `Size/04` (8px) · inner `Size/02` (4px) |
+| Gap active ↔ track | `Size/01` (2px) | `Size/01` (2px) | `Size/01` (2px) |
+
+Outer corners are the left side of the active part and the right side of the track; inner corners face the gap.
+
+---
+
+### 22.3 Colours
+
+| Part | Light | Dark |
+|------|-------|------|
+| Active | `Blue/50 (Logo)` | `Blue/50 (Logo)` |
+| Track | `Shades/20` | `Shades/0 (White)` |
+| Use on | White | `Shades/30` |
+
+`[Legacy]` (white track, `Blue/40` bar, no gap) is kept for existing layouts only.
+
+---
+
+### 22.4 Usage
+
+1. The bar fills its container (Figma: 228px).
+2. Figma has three fixed steps; in code the bar takes any value from 0 to 100%.
+3. No label or value text is defined.
+4. Code: `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and a name (`aria-label`).
+
+---
+
+### 22.5 Figma
 
 | Resource | Node |
 |----------|------|
-| Component set | `Progress Bar` — node `7978:41705` |
+| Component set (sizes and modes) | `[test] Progress Bar` — node `8569:3356` |
+| Doc frame | node `8567:29994` |
+| Live component (6px only, until the test set replaces it) | `Progress Bar` — node `7978:41705` |
 
 ---
 
