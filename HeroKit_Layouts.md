@@ -330,5 +330,3 @@ App top bars, 360px wide. One version for iOS and Android: the title is always c
 2. **Burger:** opens `Pro App _ Side Menu` (see 8) from the left, over a 60% black scrim.
 3. **Indicator:** something inside the menu needs action. The row that needs it carries its own badge (e.g. Profile · 2 SERVICES WITHOUT PRICE in the Pro app).
 4. **Chevron:** on by default. Turn it off when the title opens nothing.
-
-> ⚠️ Open: what `Green` means (vs `Red`) isn't decided yet. `Red` uses `Coral/50`.
