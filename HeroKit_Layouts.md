@@ -1,7 +1,7 @@
 # HeroKit — Layouts
 
-> **Version:** 1.2
-> **Last updated:** 25 November 2026
+> **Version:** 1.3
+> **Last updated:** 8 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `3. Layouts`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** colours and text styles use their Figma names. Single components are documented in `HeroKit_Components.md`.
 
@@ -17,6 +17,7 @@
 6. [Modal, Dialog & Drawer](#6-modal-dialog--drawer)
 7. [Modal _ CCF](#7-modal-_-ccf)
 8. [Pro App _ Side Menu](#8-pro-app-_-side-menu)
+9. [Top Bars (Apps)](#9-top-bars-apps)
 
 ---
 
@@ -275,3 +276,59 @@ Job request modal (customer contact form). Separate components for mobile and de
 2. Dismissed by tapping the scrim or the Close button.
 3. Tapping the pro's profile area opens the profile in the in-app browser.
 4. Some items are available only for Top Pros.
+
+---
+
+## 9. Top Bars (Apps)
+
+App top bars, 360px wide. One version for iOS and Android: the title is always centred. They replace the `[Legacy]` top bars, now in the `DS _ Archive` file.
+
+### 9.1 Components
+
+| Component | Node | Properties |
+|-----------|------|------------|
+| `Top Bar Blue` | `8585:898` | `Kind`: `Standard` · `Inner Page` · `Scrolled` · `Actions`: `Search + More` · `Search` · `More` · `None` · `Page title` (text) · `Chevron` (boolean, on) · 9 variants |
+| `Top Bar Blue _ Burger` | `8587:877` | `Indicator`: `None` · `Green` · `Red`. Nested and exposed in `Kind=Standard` |
+| `Top Bar Blue _ Curve` | `4319:14571` | 360 × 29px. Under the bar, and on its own as `Kind=Scrolled` |
+| `Top Bar White` | `8597:1139` | `Type`: `Main` · `Inner` · `Kind`: `Shadow` · `Stroke` · `Actions` (as above) · `Page title` · `Chevron` · Inner only: `Subtitle`, `Success`, `Warning`, `Slot` (booleans), their labels (text) and `Slot content` (slot) · 16 variants |
+| `Top Bar White _ Burger` | `8597:1172` | `Indicator`: `None` · `Green` · `Red`. Nested and exposed in `Type=Main` |
+
+`Actions` is a variant, not two booleans: in Figma a hidden row keeps its width inside an instance, so booleans couldn't give the title the free space.
+
+### 9.2 Specs
+
+| Part | Top Bar Blue | Top Bar White |
+|------|--------------|---------------|
+| Background | `Purple/40` | `Shades/0 (White)` |
+| Padding | 12 · 16 · 4 · 16px (`Inner Page`: 12 · 16 · 12 · 16px) | 16px (`Inner`: 16 · 16 · 8px, then 8px under the last row) |
+| Height | 40px bar + 29px curve (`Inner Page`: 48px bar) | `Main` 56px |
+| Kind | — | `Shadow`: `Elevation 1` · `Stroke`: 1px `Shades/30` bottom line, not counted in the height |
+| Gap (slots ↔ title) | 12px (`Size/05`) | 12px (`Size/05`) |
+| Icons | 24px, `Shades/0 (White)`. Search and More 8px apart | 24px, `Shades/95 (Black)`. Search and More 8px apart |
+| Left | Burger (`Standard`) or `Icon/Circle Arrow Left Outline` (`Inner Page`) | Burger (`Main`) or `Icon/Circle Arrow Left Outline` (`Inner`) |
+| Title | `Body/16 Semibold`, `Shades/0 (White)` | `Body/16 Semibold`, `Shades/95 (Black)` |
+| Indicator dot | 8px, 2px ring in the bar colour | 8px, 2px white ring |
+
+**Title**
+
+1. Both side slots are as wide as the wider side (24px, or 56px with Search + More). In Figma each slot holds an invisible mirror of the opposite side, so the title stays centred.
+2. The title area is 192px with Search + More and 256px with one action or none.
+3. `Icon/Chevron Down` (24px) sits 4px after the text. Text and chevron are centred together.
+4. One line, "…" when too long. A long title runs up to the chevron: max 164px (Search + More) / 228px (one or none). With the chevron off, the same limit applies.
+
+**Top Bar White _ Inner rows** (all centred)
+
+| Row | Spec |
+|-----|------|
+| Subtitle | `Body/16`, `Shades/60`, one line |
+| Success / Warning | 20px icon + label, 8px apart. `Green/30` / `Orange/50` |
+| Slot | Extra content (tabs, filters), left-aligned, 8px apart, padding 16 · 16 · 8 · 8px. Placeholder: `Coral/15` box with `Coral/50` text |
+
+### 9.3 Behaviour
+
+1. **Scroll down** (Top Bar Blue): the bar folds away under the status bar and only the curve stays (`Kind=Scrolled`). **Scroll up:** it comes back. The bar moves with the scroll, with no easing.
+2. **Burger:** opens `Pro App _ Side Menu` (see 8) from the left, over a 60% black scrim.
+3. **Indicator:** something inside the menu needs action. The row that needs it carries its own badge (e.g. Profile · 2 SERVICES WITHOUT PRICE in the Pro app).
+4. **Chevron:** on by default. Turn it off when the title opens nothing.
+
+> ⚠️ Open: what `Green` means (vs `Red`) isn't decided yet. `Red` uses `Coral/50`.
