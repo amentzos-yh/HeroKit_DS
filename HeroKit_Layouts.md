@@ -1,7 +1,7 @@
 # HeroKit — Layouts
 
-> **Version:** 1.3
-> **Last updated:** 8 December 2026
+> **Version:** 1.4
+> **Last updated:** 11 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `3. Layouts`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** colours and text styles use their Figma names. Single components are documented in `HeroKit_Components.md`.
 
@@ -157,64 +157,94 @@ Web footer, one set per breakpoint.
 
 ## 6. Modal, Dialog & Drawer
 
+A **Modal** holds a task or information. A **Dialog** asks for a decision. A **Drawer** lists a few actions from the bottom of the screen. All three exist on web (`Modal _ Web`) and in the apps (`Modal _ App`).
+
 ### 6.1 Components
 
 | Component | Node | Properties |
 |-----------|------|------------|
-| `Modal _ Web` | `7062:29751` | `Type`: `Modal` · `Dialog` · `Drawer` · `Modal (LEGACY)` · `Breakpoint`: `Mobile` · `Small` · `Medium` · `Large` · `Mobile (Scrollbar)` · `Margins`: `On` · `Off` · `CTA` (boolean) · `Place content here` (slot) |
+| `Modal _ Web` | `7062:29751` | `Type`: `Modal` · `Dialog` · `Drawer` · `Modal (LEGACY)` · `Breakpoint`: `Mobile` · `Small` · `Medium` · `Large` · `Mobile (Scrollbar)` · `Not full bleed`: `On` · `Off` · `CTA` (boolean) · `Place content here` (slot) |
 | `Modal _ Web _ Header` | `7220:36149` | `Kind`: `Default` · `Back Button` · `Back & Title` · `Title` · `Back` (booleans) · `Text label` · 56px high |
 | `Modal _ CTA` | `6875:28582` | `Kind`: `Full width` · `Left` · `Right` · `Center` · `CTAs`: `1` · `2` · `Stroke`: `On` · `Off` |
-| `Modal _ App` | `6876:30927` | `Variation`: `Default (Hug)` · `Fill` · `CTA` (boolean) · `Container Slot` |
+| `Modal _ App` | `6876:30927` | `Type`: `Modal` · `Dialog` · `Drawer` · `Variation`: `Default (Hug)` · `Fill` (Modal only) · `CTA` (boolean) · `Container Slot` (slot) |
 | `Modal _ App _ Header` | `2359:71730` | `Kind`: `Close` · `Back` · `Search` · `Search Active` · `Button` (boolean, Close / Back only) · 59px high (Search: 56px) |
-| `Drawer _ Item` | `4493:16471` | `State`: `Default` · `Hover` · `Pressed` · `Stroke`: `On` · `Off` · `Icon` (boolean) · `Label` · 360 × 66px |
+| `Drawer _ Item` | `4493:16471` | `Stroke`: `On` · `Off` · nested `Button` (exposed) · 360 × 66px |
+
+`Not full bleed=Off` (in code: full-bleed content) removes the content padding, for images, maps or lists. `Mobile (Scrollbar)` is kept in Figma only: its grey scrollbar is a macOS mockup (see 6.5).
 
 ### 6.2 Sizes (Modal _ Web)
 
-| Breakpoint | Width |
-|------------|-------|
-| Mobile | 360px (full screen) |
-| Small | 400px |
-| Medium | 560px |
-| Large | 720px |
+| Breakpoint | Width | Corners | Position |
+|------------|-------|---------|----------|
+| Mobile | 360px, full width | Top 16px | Bottom of the screen |
+| Small | 400px | 16px | Centred |
+| Medium | 560px | 16px | Centred |
+| Large | 720px | 16px | Centred |
 
-- Fixed widths with a narrow-viewport safety rule: minimum 32px margin per side. `width: min(<fixed>, calc(100vw - 64px));` The rule only kicks in on narrow viewports (e.g. Large at a 768px viewport → 704px).
-- No fixed height — the modal hugs its content. `max-height: 85vh`. When content is taller, the content area scrolls; header and footer stay fixed. The modal is vertically centred.
-- Mobile: corner radius 16px on the top corners. Content padding 24px (top, sides).
+- **Width:** fixed, with a narrow-viewport safety rule of at least 32px per side: `width: min(<fixed>, calc(100vw - 64px));` (e.g. Large at a 768px viewport → 704px).
+- **Height:** no fixed height, the modal hugs its content. When the content is taller, only the content area scrolls; header and CTA section stay.
+
+```css
+max-height: 85vh;                                /* fallback for older browsers */
+max-height: min(85dvh, calc(100dvh - 64px));
+```
+
+- `dvh` is the visible screen on phones (without the browser's address bar).
+- `min()` keeps 32px above and below on short screens (under ~427px, e.g. a phone held sideways). On normal screens 85% wins.
+- **Mobile web:** a long modal stops **16px below the page header** (`Header _ Customer _ Mobile`, 64px). The header stays visible, above the scrim.
+- **App:** the modal goes up to 32px from the top of the screen.
+- **Multi-step flows:** give the modal a fixed height so it doesn't jump between steps (as the CCF modal, 570px on desktop). Plain modals hug their content.
 
 ### 6.3 Parts
 
 | Part | Spec |
 |------|------|
-| Header (`Modal _ Web _ Header`) | 56px, padding 16px, white, bottom stroke `Shades/30`, `Icon/Close Big` 24px |
-| CTA section (`Modal _ CTA`) | Padding 16px, white, top stroke `Shades/30` (`Stroke=On`). 80px with one Large button. |
-| App header (`Modal _ App _ Header`) | Padding 16px, white, top corners 16px, bottom stroke `Shades/30`. See 6.3.1. |
+| Header (`Modal _ Web _ Header`) | 56px, padding 16px, white, bottom stroke `Shades/30`. Title `Body/16 Semibold`, `Shades/95 (Black)`, one line, ends with "…". Close: Button (Link, Primary, Large), icon only (`Icon/Close Big` 24px) |
+| Content | Padding 24 · 24 · 0 · 24 (`Not full bleed=On`), 0 (`Off`). Slot gap 24px. When the content scrolls, 24px at the bottom before the CTA section |
+| CTA section (`Modal _ CTA`) | White, padding 16px (Full width) or 16 · 24px (Left / Right / Center), gap 10px. 80px with one Large button (Full width with 2: 138px). Top stroke `Shades/30`, see 6.4 |
+| App header (`Modal _ App _ Header`) | Padding 16px, white, top corners 16px, bottom stroke `Shades/30`. See 6.3.1 |
+| Drawer row (`Drawer _ Item`) | 360 × 66px, padding 0 · 16px, white. `Stroke=On`: bottom stroke `Shades/30`. Item: Button (Link, Primary, Large) with a left icon; Hover, Pressed and Focused come from the Button |
 | Scrim | `#000000` at 50% |
+| Scrollbar | Browser default, not styled |
 
 #### 6.3.1 Modal _ App _ Header — Kinds
 
 | Kind | Height | Left | Middle | Right |
 |------|--------|------|--------|-------|
-| `Close` | 59px | `Icon/Close Big` 24px, `Blue/50 (Logo)` | — | Optional Button (Pill, Primary, Small) |
+| `Close` | 59px | Close: Button (Link, Primary, Large), icon only (`Icon/Close Big` 24px) | — | Optional Button (Pill, Primary, Small) |
 | `Back` | 59px | Button (Link, Primary, Large) with `Icon/Circle Arrow Left Outline` + label | — | Optional Button (Pill, Primary, Small) |
-| `Search` | 56px | Button (Link, Primary, Large), icon only (`Icon/Circle Arrow Left Outline`) | Placeholder, `Body/16`, `Shades/50`, fills the width | `Icon/Close Big` 24px, `Blue/50 (Logo)` |
+| `Search` | 56px | Button (Link, Primary, Large), icon only (`Icon/Circle Arrow Left Outline`) | Placeholder, `Body/16`, `Shades/50`, fills the width | Close (as `Close`) |
 | `Search Active` | 56px | as `Search` | Typed text, `Body/16`, `Shades/80` | as `Search` |
 
 - `Close` / `Back`: left and right items are pushed to the edges (space between). The `Button` boolean shows / hides the right button.
 - `Search` / `Search Active`: gap 24px, no right button.
+- The close is a hot fix (Button Link without text) until there is a proper icon-button look.
 
-### 6.4 Behaviour
+### 6.4 CTA section
 
-| Type | Scrim click | Other |
-|------|-------------|-------|
-| `Modal` | Dismisses | Mobile: can be dragged down; dragged all the way, it closes. |
-| `Dialog` | Does **not** dismiss | Decision dialogs need an explicit action. |
-| `Drawer` | Dismisses | — |
+| Where | `Kind` | Buttons |
+|-------|--------|---------|
+| Mobile, App, Small | `Full width` | Fill the width, stacked, Primary on top |
+| Medium, Large | `Left` · `Right` · `Center` | Hug their labels, one row. `Right` puts the Primary last |
 
-1. If the content area scrolls, the CTA section gets a stroke on top. Keep 24px between the end of the content and the CTA section.
-2. **Mobile:** the modal opens full screen. On scroll, the top part stays fixed and the CTA stays visible at the bottom.
-3. **App:** the user can drag the modal by its top part. Dragged all the way down, it closes. Tapping the dark area behind it closes it.
+1. Second button: usually Tertiary (not a strict rule).
+2. Top stroke: always on, **except in a Dialog whose content doesn't scroll**. As soon as the content scrolls, the stroke comes back.
+3. No rule yet for 3 CTAs, or for when to use `Left`, `Right` or `Center`.
 
-> ⚠️ Open: desktop CTA layout rules per button count (alignment and width for 1, 2 or 3 CTAs). `Modal _ CTA` currently covers 1–2 CTAs.
+### 6.5 Behaviour
+
+| Type | Header | Scrim click | Esc | Drag down (Mobile, App) |
+|------|--------|-------------|-----|-------------------------|
+| `Modal` | Yes | Closes | Closes | Closes, dragged by the top part |
+| `Dialog` | No | Does **not** close | Does **not** close | — |
+| `Drawer` | No (no CTA either) | Closes | Closes | — |
+
+1. A Dialog needs an explicit decision: only its buttons close it.
+2. **Mobile and App:** the window sits at the bottom, full width. On scroll, the top part stays fixed and the CTA section stays at the bottom.
+3. **Desktop:** the modal is centred, and keeps at least 32px from every edge of the screen.
+4. **App:** Modal uses `Modal _ App` with its own header; Dialog and Drawer work as on mobile web, without a page header.
+5. **Motion:** Mobile and App slide up from the bottom; Small, Medium and Large fade in with a slight scale (96% → 100%). 200–250ms; closing runs in reverse. With reduced motion, no animation.
+6. **Scrollbar:** browser default, not styled. On macOS it shows only while scrolling, unless "Show scroll bars: Always" is on.
 
 ---
 
