@@ -1,7 +1,7 @@
 # HeroKit — Layouts
 
-> **Version:** 1.5
-> **Last updated:** 14 December 2026
+> **Version:** 1.6
+> **Last updated:** 15 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `3. Layouts`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** colours and text styles use their Figma names. Single components are documented in `HeroKit_Components.md`.
 
@@ -410,10 +410,10 @@ App top bars, 360px wide. One version for iOS and Android: the title is always c
 | Component | Node | Properties |
 |-----------|------|------------|
 | `Top Bar Blue` | `8585:898` | `Kind`: `Standard` · `Inner Page` · `Scrolled` · `Actions`: `Search + More` · `Search` · `More` · `None` · `Page title` (text) · `Chevron` (boolean, on) · 9 variants |
-| `Top Bar Blue _ Burger` | `8587:877` | `Indicator`: `None` · `Green` · `Red`. Nested and exposed in `Kind=Standard` |
+| `Top Bar Blue _ Burger` | `8587:877` | `Indicator`: `None` · `Red`. Nested and exposed in `Kind=Standard` |
 | `Top Bar Blue _ Curve` | `4319:14571` | 360 × 29px. Under the bar, and on its own as `Kind=Scrolled` |
 | `Top Bar White` | `8597:1139` | `Type`: `Main` · `Inner` · `Kind`: `Shadow` · `Stroke` · `Actions` (as above) · `Page title` · `Chevron` · Inner only: `Subtitle`, `Success`, `Warning`, `Slot` (booleans), their labels (text) and `Slot content` (slot) · 16 variants |
-| `Top Bar White _ Burger` | `8597:1172` | `Indicator`: `None` · `Green` · `Red`. Nested and exposed in `Type=Main` |
+| `Top Bar White _ Burger` | `8597:1172` | `Indicator`: `None` · `Red`. Nested and exposed in `Type=Main` |
 
 `Actions` is a variant, not two booleans: in Figma a hidden row keeps its width inside an instance, so booleans couldn't give the title the free space.
 
@@ -429,7 +429,7 @@ App top bars, 360px wide. One version for iOS and Android: the title is always c
 | Icons | 24px, `Shades/0 (White)`. Search and More 8px apart | 24px, `Shades/95 (Black)`. Search and More 8px apart |
 | Left | Burger (`Standard`) or `Icon/Circle Arrow Left Outline` (`Inner Page`) | Burger (`Main`) or `Icon/Circle Arrow Left Outline` (`Inner`) |
 | Title | `Body/16 Semibold`, `Shades/0 (White)` | `Body/16 Semibold`, `Shades/95 (Black)` |
-| Indicator dot | 8px, 2px ring in the bar colour | 8px, 2px white ring |
+| Indicator dot | 12px `Coral/50`, 3px ring in the bar colour (`Purple/40`) | 12px `Coral/50`, 3px white ring |
 
 **Title**
 
