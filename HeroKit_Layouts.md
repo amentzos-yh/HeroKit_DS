@@ -1,7 +1,7 @@
 # HeroKit — Layouts
 
-> **Version:** 1.4
-> **Last updated:** 11 December 2026
+> **Version:** 1.5
+> **Last updated:** 14 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `3. Layouts`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** colours and text styles use their Figma names. Single components are documented in `HeroKit_Components.md`.
 
@@ -63,22 +63,114 @@ Bottom navigation behaves differently per platform (Material Design guidance):
 
 ## 2. Footer
 
-Web footer, one set per breakpoint.
+Web footer: link groups, newsletter, app badges, language, social links on `Purple/40`; logo, legal text and partner logos on white below.
+
+### 2.1 Components
 
 | Component | Node | Properties |
 |-----------|------|------------|
-| `Footer` | `2884:93124` | `Breakpoint`: `Mobile` · `768` · `1024` · `1280` · `1440` · `1920` · `State`: `Default` · `Open Category` · `Open Dropdown` (Mobile) |
+| `Footer` | `2884:93124` | `Breakpoint`: `Mobile` · `768` · `1024` · `1280` · `1440` · `1920` · `State`: `Default` · `Open Category` (Mobile) |
+| `Footer _ App Badges` | `8669:23880` | Google Play + App Store badges (Greek artwork), 32px high, 16px apart · 220 × 32px. Used in every variant |
 | `Footer _ Logos` | `2884:93125` | `Logo`: `Anytime` · `Elpedison (Archived)` · `IKEA` · `Skroutz` · `Psifiakos 1` · `Leroy merlin` · `Enerwave` |
+
+Nested HeroKit components: `Accordion _ Item _ Flush` (Mobile), `Input _ Text` (newsletter), `Drop Down` (language), `Logo`.
+
+`State=Open Dropdown` was removed (14 Dec 2026). The open language menu is shown as an example next to the set (a `Footer` instance + `Drop Down _ Menu Flyout`), see 2.6.
 
 | Breakpoint | Size |
 |------------|------|
-| Mobile | 360 × 783px (894px with a category open) |
+| Mobile | 360 × 847px (1031px with `Open Category`) |
 | 768 | 768 × 864px |
-| 1024 | 1024 × 620px |
-| 1280 / 1440 | 1280 / 1440 × 522px |
-| 1920 | 1920 × 498px |
+| 1024 / 1280 | 1024 / 1280 × 602px |
+| 1440 / 1920 | 1440 / 1920 × 522px |
 
-> ⚠️ The footer background is an unbound `#FFFFFF`, not `Shades/0 (White)`.
+### 2.2 Grid
+
+The footer follows the HeroKit layout grid (`1. Styleguide` → Grids). Top and bottom share the same side margins. Gutters 16px.
+
+| Breakpoint | Columns | Side margins | Link groups | Right column (newsletter, app, language, social) |
+|------------|---------|--------------|-------------|------------------|
+| Mobile | 4 | 16px | Accordions, full width | Full width, under the accordions |
+| 768 | 8 | 30px | 2 columns each, one row | 4 columns, on its own row below (32px) |
+| 1024 | 12 | 50px | 2 columns each | 4 columns |
+| 1280 / 1440 | 12 | 75px | 2 columns each | 4 columns |
+| 1920 | 12 × 105px, centred | 242px | 2 columns each | 4 columns |
+
+In Figma the column row is a grid auto-layout (`Frame 1000006552`): link groups span 2 columns, the right column spans 4.
+
+### 2.3 Spacing
+
+| Part | Spec |
+|------|------|
+| Purple area | Desktop: padding 32px top and bottom. Mobile: padding 24 · 16px, sections 32px apart |
+| Right column | Newsletter → app badges → language field → social icons, all 32px apart |
+| Social icons | 24px, 16px apart, `Shades/0 (White)` |
+| White area (desktop) | Padding 32px + the side margins. Logo + legal on the left, partner logos on the right (Mobile to 1024: logos under the legal text) |
+| White area (mobile) | Padding 16px. Logo → legal 16px, legal → partner logos 32px |
+| Partner logos | 16px apart, also between rows when they wrap |
+
+### 2.4 Mobile accordions (one-off dark Accordion)
+
+`Accordion _ Item _ Flush`, `Icon=Plus-Minus`, with colour overrides for `Purple/40`. Same sizes as the light Accordion: header 48px min, padding 12 · 0, content gap 12px.
+
+| Part / state | Light Accordion | Footer (dark) |
+|--------------|-----------------|---------------|
+| Item background | White | None (`Purple/40` shows) |
+| Divider | `Shades/30` | `Purple/30` |
+| Title | `Body/16 Semibold`, `Shades/95` | `Body/16 Semibold`, `Shades/0 (White)` |
+| Icon | `Icon/Add Big` / `Icon/Remove Big`, `Blue/50` | Same icons, `Blue/30` |
+| Hover | Title `Blue/50` | Title `Blue/30` |
+| Pressed | Title + icon `Blue/70` | Title + icon `Blue/20` |
+| Focus (keyboard) | 2px `Blue/50` ring | 2px `Blue/30` ring (`Blue/50` is 2.8:1 on `Purple/40`) |
+| Links (content) | — | `Body/16`, `Blue/30`, 12px apart, underline on hover |
+
+1. Desktop link groups: title `Body/16 Semibold` `Shades/0 (White)`, links `Body/14` `Blue/30`, underline on hover.
+2. `Open Category` opens `Πελάτες`. Each link is its own text (bound to its variable) inside a `Links` frame in the Content slot.
+
+> ⚠️ The dark look is a set of instance overrides: `Accordion _ Item _ Flush` has no dark variant. If the Accordion changes, check the overrides.
+
+### 2.5 Newsletter
+
+`Input _ Text` (placeholder `Newsletter/Input example`). Same states as Input Field: `Blue/50` border on hover, focus and while typing. The send icon turns `Blue/50` once there is text.
+
+Messages (Field _ Block pattern): 4px under the field, `Body/14`, `Shades/0 (White)` on `Purple/40`. Defined in the Minibook, not drawn in Figma yet.
+
+| # | Case | Field | EN | GR |
+|---|------|-------|----|----|
+| 1 | Empty, Send pressed | Error (`Coral/50` border) | Enter your email address. | Γράψε το email σου. |
+| 2 | Not a valid email | Error, clears as soon as they type | Check your email address, e.g. name@example.com | Έλεγξε το email σου, π.χ. onoma@example.com |
+| 3 | Sent (double opt-in) | Success (`Green/30` border, `Icon/Check Big` replaces Send, field locked) | Almost done. Open the email we sent you to confirm. | Σχεδόν έτοιμο. Άνοιξε το email που σου στείλαμε για επιβεβαίωση. |
+| 4 | Already subscribed | Success | This email is already subscribed. | Αυτό το email είναι ήδη εγγεγραμμένο. |
+| 5 | Couldn't send (server or offline) | Error, keeps the text, Send stays live | We couldn't subscribe you. Try again in a moment. | Δεν ολοκληρώθηκε η εγγραφή. Δοκίμασε ξανά σε λίγο. |
+
+1. No spinner while sending.
+2. Browser autofill must not tint the field: keep it `Shades/0 (White)`.
+
+### 2.6 Language
+
+`Drop Down` (Box), value `Language/Selected`. Mobile shows the `Language/Title` label above it; desktop doesn't.
+
+Open menu (example next to the set): `Drop Down _ Menu Flyout` (`Search` and `Scroll` off), 4px under the field, with two `Drop Down _ Item` (`Icon=Yes`) rows:
+
+| Row | Icon | State |
+|-----|------|-------|
+| Ελληνικά | `Illustration/Countries`, `Country=GR, Size=Small` (16px) | Selected: `Blue/50` + trailing `Icon/Check Big` |
+| English | `Illustration/Countries`, `Country=UK, Size=Small` (16px) | Default |
+
+No new component: the flag goes in the item's 16px icon slot. The field itself has no flag (the `Drop Down` has no leading icon).
+
+### 2.7 Legal text and logos
+
+1. Legal text: always 2 lines — copyright (`Footnote/Line 1`), then the links (`Footnote/Terms` · `Footnote/Privacy` · `Footnote/Anti-corruption`). Text style `HelperText  12px | 20px`, `Shades/60`.
+2. Partner logos: `Footer _ Logos` at real size from 768 up (47px high, `Psifiakos 1` 48px), at 2/3 on Mobile (31.33px, `Psifiakos 1` 32px). Order: Skroutz, IKEA, Enerwave, Psifiakos 1. `Leroy merlin` and `Anytime` are in the desktop variants but hidden.
+
+> ⚠️ Open: on Mobile the links line doesn't fit 328px at 12px and wraps to a 3rd line (more in Greek).
+
+### 2.8 Copy
+
+All footer texts are bound to the `Footer` variable collection: `Language 1` (Greek) and `Language 2` (English). Groups: `Company/…`, `Customers/…`, `Professionals/…`, `Country_Region/…`, `Newsletter/…`, `Download`, `Language/…`, `Footnote/…`.
+
+> ⚠️ The Mobile variants' background is an unbound `#FFFFFF`, not `Shades/0 (White)` (desktop variants are bound).
 
 ---
 
