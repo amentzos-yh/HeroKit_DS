@@ -464,7 +464,7 @@ Icons are visual symbols used to represent ideas, objects, or actions. They comm
 | Property | Value |
 |----------|-------|
 | Library | Custom — HeroKit |
-| Count | 229 |
+| Count | 230 |
 | Size | 24px (3 exceptions, see note) |
 | Colour | One colour (1 exception, see note) |
 | Format | SVG |
