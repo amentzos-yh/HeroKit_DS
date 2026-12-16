@@ -1,7 +1,7 @@
 # HeroKit — Styleguide
 
-> **Version:** 1.4
-> **Last updated:** 24 November 2026
+> **Version:** 1.5
+> **Last updated:** 16 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `1. Styleguide`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** tables use the Figma names of variables and styles (`Shades/80`, `Body/14 Semibold`). Where developers need them, a CSS column gives the code token.
 
@@ -505,8 +505,9 @@ Header icons with number badges (`Icon/Web Nav/…`) live on the Layouts page �
 | Icon/Bell Solid |
 | Icon/Brush |
 | Icon/Burger |
-| Icon/Calendar |
 | Icon/Calendar Meeting |
+| Icon/Calendar Outline |
+| Icon/Calendar Solid |
 | Icon/Camera |
 | Icon/Chat Bubble Outline |
 | Icon/Chat Bubble Solid |
