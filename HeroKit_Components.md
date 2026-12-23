@@ -1,7 +1,7 @@
 # HeroKit — Components
 
-> **Version:** 1.14
-> **Last updated:** 7 December 2026
+> **Version:** 1.15
+> **Last updated:** 23 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `✨ Updated Components`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** colours and text styles use their Figma names (`Shades/80`, `Body/14 Semibold`). Hex values are given for reference.
 > Layouts (Header, Footer, Modals, Loaders, Nav bars) are documented in `HeroKit_Layouts.md`.
@@ -2044,7 +2044,7 @@ App search bar (expandable search, Material-style) and its result rows.
 
 ## 27. Snackbar
 
-A brief, non-blocking notification that confirms an action or surfaces a status.
+A brief, non-blocking notification that confirms an action or surfaces a status. Also called "toast". Not to be confused with `Alert Notice`, which is the inline Alert (see section 3).
 
 ---
 
@@ -2054,41 +2054,43 @@ A brief, non-blocking notification that confirms an action or surfaces a status.
 |----------|------|-----------------|
 | `Kind` | Variant | `Info` · `Success` · `Warning` · `Alert` |
 | `Lines` | Variant | `One` · `Multiple` |
-| `CTA` | Boolean | `true` · `false` |
+| `CTA` | Boolean | `true` — shows / hides the Action link |
 | `CTA Label` | Text | `Action` |
 | `Text` | Text | Message copy |
 
 Total variants: **8** (4 kinds × 2 line variants)
 
+`Lines` is a Figma property only. In code, the layout follows the text length (see 27.4).
+
 ---
 
 ### 27.2 Anatomy
 
-- **Container** — tinted background per kind, drop shadow always applied
-- **Icon Container** — kind-specific icon at 24px
-- **Content** — optional title (`Body/14 Semibold`) and message (`Body/14`)
-- **Action** — text link, `Body/14`
-- **Close Container** — `Icon/Close Big` for manual dismissal
+- **Container** — tinted background and 1px border per kind, drop shadow always applied
+- **Icon** — kind-specific icon at 16px, centred on the first text line
+- **Message** — `Body/14`
+- **Action** — text link, `Body/14`, `Blue/50 (Logo)`, underlined (same as Alert and Banner)
+
+There is no title and no close button.
 
 ---
 
 ### 27.3 Kind → Tokens
 
-| Kind | Icon | Icon colour | Background |
-|------|------|------------|------------|
-| `Info` | `Icon/Info Circle` | `Blue/40` | `Blue/10` |
-| `Success` | `Icon/Circle Check Solid` | `Green/30` | `Green/10` |
-| `Warning` | `Icon/Exclamation Triangle` | `Orange/50` | `Yellow/10` |
-| `Alert` | `Icon/Circle Close Solid` | `Coral/50` | `Coral/10` |
+| Kind | Icon | Icon colour | Background | Border |
+|------|------|-------------|------------|--------|
+| `Info` | `Icon/Info Circle` | `Blue/40` | `Blue/10` | `Blue/40` |
+| `Success` | `Icon/Circle Check Solid` | `Green/30` | `Green/10` | `Green/30` |
+| `Warning` | `Icon/Exclamation Triangle Solid` | `Orange/50` | `Yellow/10` | `Orange/50` |
+| `Alert` | `Icon/Circle Close Solid` | `Coral/50` | `Coral/10` | `Coral/40` |
 
 **Shared across all kinds**
 
 | Element | Token |
 |---------|-------|
-| Title | `Body/14 Semibold`, `Shades/90` |
 | Message | `Body/14`, `Shades/80` |
-| Action | `Body/14`, `Shades/80` |
-| Close icon | `Shades/80` |
+| Action | `Body/14`, `Blue/50 (Logo)`, underlined |
+| Border | 1px, inside |
 | Border-radius | `Sizes/04` (8px) |
 | Shadow | `Elevation 2` — `0 2px 8px rgba(0,0,0,0.15)` — always on |
 
@@ -2096,10 +2098,12 @@ Total variants: **8** (4 kinds × 2 line variants)
 
 ### 27.4 Lines Variant
 
-| Variant | Height | Icon placement |
-|---------|--------|----------------|
-| `One` | 53px | Vertically centred |
-| `Multiple` | 128px | Top-aligned |
+| Variant | Height in Figma | Action | Use |
+|---------|-----------------|--------|-----|
+| `One` | 53px | Right of the text, 16px gap | Short confirmations (e.g. "Booking confirmed") |
+| `Multiple` | 129px | Below the text, 16px gap | Text that doesn't fit on one line with the Action |
+
+In code, the text wraps when it doesn't fit and is never truncated.
 
 ---
 
@@ -2107,31 +2111,57 @@ Total variants: **8** (4 kinds × 2 line variants)
 
 | Property | Value |
 |----------|-------|
-| Min width | 160px |
-| Max width | 360px |
+| Width, mobile (app and mobile web) | Fills the viewport width |
+| Width, desktop | Hugs the text: min 140px, max 360px |
 | Doc width | 328px |
 | Padding | `Sizes/06` (16px) all sides |
-| Gap (icon ↔ content) | `Sizes/04` (8px) |
+| Gap (icon ↔ content) | `Sizes/05` (12px) |
+| Gap (text ↔ action) | `Sizes/06` (16px) |
 
 ---
 
-### 27.6 Usage
+### 27.6 Position
 
-1. **Position** — mobile: bottom of screen, centred. Desktop: bottom-right, `padding-right: 16px`.
-2. **Layer order** — above all other UI elements.
-3. **Non-blocking** — doesn't prevent interaction with the page beneath.
-4. **Auto-dismiss** — snackbars without actions auto-dismiss after 7 seconds.
-5. **One at a time** — a new snackbar replaces the current one immediately.
-6. **One vs Multiple lines** — `Lines=One` for short confirmations (e.g. "Booking confirmed"); `Lines=Multiple` when the message needs a title + supporting text.
-7. **Not a substitute for Alert** — for persistent, inline or page-level messages, use Alert or Banner.
+| Case | Position |
+|------|----------|
+| Mobile | Bottom centre, 16px from the bottom |
+| Desktop | Bottom right, 16px from the right edge and 16px from the bottom |
+| Fixed bar at the bottom (sticky button, app nav bar) | 16px above the bar, measured from its real height. Don't hardcode the offset |
+| Layer order | Above all other UI elements |
 
 ---
 
-### 27.7 Figma
+### 27.7 Motion
+
+Same as the Material 3 snackbar: fade and scale start together, no slide.
+
+| What moves | Enter | Exit | Duration | Easing |
+|------------|-------|------|----------|--------|
+| Fade | 0 → 100% | 100 → 0% | 150ms | `cubic-bezier(.3, .55, .05, 1)` |
+| Scale (from the centre) | 80 → 100% | 100 → 80% | 200ms | `cubic-bezier(.35, .55, .1, 1)` |
+
+1. **Replacing** — the old snackbar exits while the new one enters, in the same place.
+2. **Reduced motion** — with `prefers-reduced-motion`, the snackbar appears and disappears without animation.
+
+> **Note:** Material 3 uses springs, not fixed durations: fast effects for the fade (damping 1, stiffness 3800) and fast spatial for the scale (damping 0.9, stiffness 1400). The values above are close CSS versions of those springs.
+
+---
+
+### 27.8 Usage
+
+1. **Non-blocking** — doesn't prevent interaction with the page beneath.
+2. **Auto-dismiss** — every snackbar disappears after 7 seconds, with or without an action.
+3. **One at a time** — a new snackbar replaces the current one immediately, and its 7 seconds start from zero.
+4. **Not a substitute for Alert** — for messages people must read or act on, use Alert or Banner.
+
+---
+
+### 27.9 Figma
 
 | Resource | Node |
 |----------|------|
 | Component set | `Snackbar` — node `6668:36088` (was `6660:35833`) |
+| Doc frame | `Snackbars` — node `6769:34180` |
 
 ---
 
