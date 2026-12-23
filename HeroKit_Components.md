@@ -2112,7 +2112,7 @@ In code, the text wraps when it doesn't fit and is never truncated.
 | Property | Value |
 |----------|-------|
 | Width, mobile (app and mobile web) | Fills the viewport width |
-| Width, desktop | Hugs the text: min 160px, max 360px |
+| Width, desktop | Hugs the text: min 140px, max 360px |
 | Doc width | 328px |
 | Padding | `Sizes/06` (16px) all sides |
 | Gap (icon ↔ content) | `Sizes/05` (12px) |
