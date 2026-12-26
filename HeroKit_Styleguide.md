@@ -1,7 +1,7 @@
 # HeroKit — Styleguide
 
-> **Version:** 1.5
-> **Last updated:** 16 December 2026
+> **Version:** 1.6
+> **Last updated:** 26 December 2026
 > **Source:** `🌈 DS . HeroKit` → page `1. Styleguide`. Figma is the source of truth when this doc and Figma disagree.
 > **Naming:** tables use the Figma names of variables and styles (`Shades/80`, `Body/14 Semibold`). Where developers need them, a CSS column gives the code token.
 
@@ -464,7 +464,7 @@ Icons are visual symbols used to represent ideas, objects, or actions. They comm
 | Property | Value |
 |----------|-------|
 | Library | Custom — HeroKit |
-| Count | 230 |
+| Count | 231 |
 | Size | 24px (3 exceptions, see note) |
 | Colour | One colour (1 exception, see note) |
 | Format | SVG |
@@ -545,6 +545,7 @@ Header icons with number badges (`Icon/Web Nav/…`) live on the Layouts page �
 | Icon/Counter Outline |
 | Icon/Counter Solid |
 | Icon/Credit Card |
+| Icon/Credit Card Outline |
 | Icon/Credit Card Shield |
 | Icon/Credit Card Sparkles |
 | Icon/Credit Card Tick |
